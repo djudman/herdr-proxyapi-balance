@@ -1,22 +1,39 @@
 # ProxyAPI Balance for Herdr
 
-A compact, theme-aware balance row for the Herdr sidebar. Place it below the agent list and above the “This computer” footer.
+A compact, theme-aware balance row for the Herdr sidebar. It appears below the agent list and above the “This computer” footer.
 
 ![ProxyAPI balance row in a Herdr sidebar](preview.png)
 
+## Quick install
+
+Requires Python 3 and a running Herdr window. The installer uses only the Python standard library.
+
+- Windows: run py -3 install.py
+- macOS and Linux: run python3 install.py
+
+It copies the mod, checks it with Herdr, clones the active layout to a personal layout when needed, and places the row under the agent list. It leaves the original layout intact. If the mod is already installed with different files, add --force to replace main.js, mod.json, and README.md.
+
+## API key
+
+Set PROXYAPI_API_KEY in the environment available to Herdr. The installer never reads or writes the key.
+
+- Windows: the mod checks the Herdr process environment, then the current User environment scope.
+- macOS and Linux: export the variable in the shell or login session that launches Herdr.
+
+If you change the variable after Herdr is already running, restart Herdr so the process inherits it. The plugin keeps the key in memory only.
+
 ## Requirements
 
-- Herdr with mod support.
+- Herdr with mod support, running while the installer runs.
+- Python 3.
 - A ProxyAPI API key allowed to read the account balance.
 - Network access from Herdr to https://api.proxyapi.ru/proxyapi/balance.
 
-The mod reads PROXYAPI_API_KEY from the Herdr process environment. On Windows it also checks the current user environment scope through PowerShell. The key is kept in memory only and is never written to a file or included in error messages.
+Set HERDR_APP_HOME or pass --app-home if Herdr uses a non-default app folder. Set HERDR_APP_EXECUTABLE or pass --herdr-app if the Herdr CLI is not on PATH.
 
-## Install
+## Manual layout placement
 
-1. Copy this folder to the Herdr mods directory as proxyapi-balance.
-2. Set PROXYAPI_API_KEY in the environment Herdr inherits. On Windows, the mod also reads the User environment scope.
-3. Add a 42 px block to a personal layout after sidebar-lists and before sidebar-footer:
+If you prefer to install the mod files yourself, add a 42 px block to a personal layout after sidebar-lists and before sidebar-footer:
 
 ~~~json
 {
@@ -27,7 +44,7 @@ The mod reads PROXYAPI_API_KEY from the Herdr process environment. On Windows it
 }
 ~~~
 
-4. Run herdr-app check against the installed mod folder.
+Then run herdr-app check against the installed mod folder.
 
 The refresh icon triggers a manual update. The row shows an ellipsis while loading and an exclamation mark after an error.
 

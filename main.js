@@ -12,18 +12,23 @@ async function readApiKey() {
   const processKey = String(process.env?.[API_KEY_ENV] ?? "").trim();
   if (processKey) return processKey;
 
-  const result = await exec(
-    "powershell.exe",
-    ["-NoProfile", "-NonInteractive", "-Command", WINDOWS_USER_KEY_COMMAND],
-    { timeout: 5_000 }
-  );
-  if (result.code !== 0) {
-    throw new Error("Could not read PROXYAPI_API_KEY from the Windows User environment.");
+  if (window()?.platform === "windows") {
+    try {
+      const result = await exec(
+        "powershell.exe",
+        ["-NoProfile", "-NonInteractive", "-Command", WINDOWS_USER_KEY_COMMAND],
+        { timeout: 5_000 }
+      );
+      const userKey = String(result.stdout ?? "").trim();
+      if (result.code === 0 && userKey) return userKey;
+    } catch {
+      // Fall through to the common environment-variable error below.
+    }
   }
 
-  const key = String(result.stdout ?? "").trim();
-  if (!key) throw new Error("PROXYAPI_API_KEY is not set for Herdr.");
-  return key;
+  throw new Error(
+    "Set PROXYAPI_API_KEY in Herdr's environment. On macOS and Linux, launch Herdr from an environment that has the variable."
+  );
 }
 
 function readBalance(payload) {
@@ -98,8 +103,7 @@ export default class ProxyApiBalance extends View {
       const changed = nextState.signature !== this.agentSignature;
       this.agentSignature = nextState.signature;
 
-      const interval = IDLE_REFRESH_MS;
-      if (changed || Date.now() - this.lastRefreshAt >= interval) {
+      if (changed || Date.now() - this.lastRefreshAt >= IDLE_REFRESH_MS) {
         this.refresh(cx, true);
       }
     });

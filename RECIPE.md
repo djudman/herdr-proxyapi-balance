@@ -18,16 +18,19 @@ Herdr does not expose a signal for each individual model request. The mod works 
 
 The view is main.js, mounted as a block in a personal layout. Place the block after sidebar-lists and before sidebar-footer. The mod uses Herdr’s agents(), exec(), checking(), theme(), and window() APIs, plus a GET request to the ProxyAPI balance endpoint.
 
-The API key comes from PROXYAPI_API_KEY in the Herdr process environment. On Windows, the mod also checks the current user environment scope through PowerShell. The key is held in memory only.
+install.py installs the mod on Windows, macOS, and Linux using only Python’s standard library. It clones the active layout when the balance block is not already in the sidebar.
+
+The API key comes from PROXYAPI_API_KEY in the Herdr process environment. On Windows, the mod also checks the current User environment scope through PowerShell. The key is held in memory only.
 
 ## Watch out
 
 Set PROXYAPI_API_KEY before using the mod. The ProxyAPI key must be allowed to read the balance endpoint. Herdr’s per-request model usage events are not available, so the mod refreshes on agent status changes and once a minute in the background.
 
-The mod does not add itself to a layout. Add the block described in README.md to a personal layout. The preview uses a sample balance.
+The installer requires a running Herdr window and Python 3. The preview uses a sample balance.
 
 ## Done when
 
 - herdr-app check passes for the installed mod folder.
 - The balance row appears below Agents and above This computer.
 - The amount is shown in rubles and the refresh icon updates it.
+- install.py completes on Windows, macOS, and Linux.
