@@ -6,7 +6,7 @@ A compact, theme-aware row that shows the ProxyAPI account balance in the Herdr 
 
 ## What you see
 
-A 42 px row inherits the sidebar background. It shows the ProxyAPI label, the current balance in rubles, and a refresh icon. The icon changes to an ellipsis while loading and an exclamation mark after an error.
+A 42 px row inherits the sidebar background. It shows the ProxyAPI label, the current balance in rubles, and three icons: a plus in a circle (top up the balance, opens https://console.proxyapi.ru/billing), a bar chart (usage statistics, opens https://console.proxyapi.ru/usage), and a refresh icon. The refresh icon changes to an ellipsis while loading and an exclamation mark after an error. Links open in the system default browser.
 
 ## How it behaves
 
@@ -33,4 +33,5 @@ The installer requires a running Herdr window and Python 3. The preview uses a s
 - herdr-app check passes for the installed mod folder.
 - The balance row appears below Agents and above This computer.
 - The amount is shown in rubles and the refresh icon updates it.
+- The plus icon opens the billing page and the bar chart opens usage statistics.
 - install.py completes on Windows, macOS, and Linux.

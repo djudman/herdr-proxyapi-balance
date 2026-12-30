@@ -1,8 +1,10 @@
-import { View, div } from "gpui-kit";
+import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { agents, checking, exec, theme, window } from "herdr";
 
 const BALANCE_URL = "https://api.proxyapi.ru/proxyapi/balance";
+const TOPUP_URL = "https://console.proxyapi.ru/billing";
+const USAGE_URL = "https://console.proxyapi.ru/usage";
 const API_KEY_ENV = "PROXYAPI_API_KEY";
 const IDLE_REFRESH_MS = 60_000;
 const WINDOWS_USER_KEY_COMMAND =
@@ -58,6 +60,21 @@ function formatBalance(value) {
   const parts = Number(value).toFixed(2).split(".");
   parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   return parts[0] + "," + parts[1] + " \u20BD";
+}
+
+function iconPath(name) {
+  return `mods/proxyapi-balance/${name}.svg`;
+}
+
+async function openExternal(url) {
+  const platform = window()?.platform;
+  if (platform === "windows") {
+    await exec("cmd.exe", ["/c", "start", "", url]);
+  } else if (platform === "macos") {
+    await exec("open", [url]);
+  } else if (platform === "linux") {
+    await exec("xdg-open", [url]);
+  }
 }
 
 function readAgentState() {
@@ -193,15 +210,45 @@ export default class ProxyApiBalance extends View {
           .child(div().ml(8).text_size(13).font_semibold().child(amount))
       )
       .child(
-        div()
-          .px(6)
-          .text_size(13)
-          .text_color(this.error ? t.working : t.dim)
-          .cursor_pointer()
-          .hover((style) => style.opacity(0.75))
-          .tooltip("Refresh ProxyAPI balance")
-          .on_click((_event, cx) => this.refresh(cx))
-          .child(action)
+        h_flex()
+          .items_center()
+          .child(
+            div()
+              .px(4)
+              .text_size(13)
+              .text_color(t.dim)
+              .cursor_pointer()
+              .hover((style) => style.opacity(0.75).text_color(t.foreground))
+              .tooltip("Пополнить баланс ProxyAPI")
+              .on_click(() => { openExternal(TOPUP_URL).catch(() => {}); })
+              .child(svg(iconPath("topup")).size(14))
+          )
+          .child(
+            div()
+              .px(4)
+              .text_size(13)
+              .text_color(t.dim)
+              .cursor_pointer()
+              .hover((style) => style.opacity(0.75).text_color(t.foreground))
+              .tooltip("Статистика использования ProxyAPI")
+              .on_click(() => { openExternal(USAGE_URL).catch(() => {}); })
+              .child(svg(iconPath("chart-column")).size(14))
+          )
+          .child(
+            div()
+              .px(4)
+              .text_size(13)
+              .text_color(this.error ? t.working : t.dim)
+              .cursor_pointer()
+              .hover((style) => style.opacity(0.75).text_color(t.foreground))
+              .tooltip("Обновить баланс ProxyAPI")
+              .on_click((_event, cx) => this.refresh(cx))
+              .child(
+                this.loading || this.error
+                  ? action
+                  : svg(iconPath("refresh-cw")).size(14)
+              )
+          )
       );
   }
 }

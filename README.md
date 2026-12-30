@@ -11,7 +11,7 @@ Requires Python 3 and a running Herdr window. The installer uses only the Python
 - Windows: run py -3 install.py
 - macOS and Linux: run python3 install.py
 
-It copies the mod, checks it with Herdr, clones the active layout to a personal layout when needed, and places the row under the agent list. It leaves the original layout intact. If the mod is already installed with different files, add --force to replace main.js, mod.json, and README.md.
+It copies the mod, checks it with Herdr, clones the active layout to a personal layout when needed, and places the row under the agent list. It leaves the original layout intact. If the mod is already installed with different files, add --force to replace them.
 
 ## API key
 
@@ -46,7 +46,13 @@ If you prefer to install the mod files yourself, add a 42 px block to a personal
 
 Then run herdr-app check against the installed mod folder.
 
-The refresh icon triggers a manual update. The row shows an ellipsis while loading and an exclamation mark after an error.
+The row has three icons on the right (lucide SVGs, tinted by the theme): a
+plus in a circle opens the ProxyAPI billing page
+(`https://console.proxyapi.ru/billing`) to top up the balance, a bar chart
+opens the usage statistics page (`https://console.proxyapi.ru/usage`), and
+the refresh icon triggers a manual update. The row shows an ellipsis while
+loading and an exclamation mark after an error. Links open in the system
+default browser.
 
 ## Refresh behavior
 

@@ -14,7 +14,14 @@ import time
 
 MOD_NAME = "proxyapi-balance"
 SIDEBAR_BLOCK_ID = "proxyapi-balance-sidebar"
-FILES_TO_INSTALL = ("main.js", "mod.json", "README.md")
+FILES_TO_INSTALL = (
+    "main.js",
+    "mod.json",
+    "README.md",
+    "topup.svg",
+    "chart-column.svg",
+    "refresh-cw.svg",
+)
 
 
 class InstallError(Exception):
@@ -200,7 +207,7 @@ def install_mod_files(source, destination, force):
 
     if destination.exists() and not force:
         raise InstallError(
-            "A different mod is already installed. Review it, then rerun with --force to replace its main.js, mod.json, and README.md."
+            "A different mod is already installed. Review it, then rerun with --force to replace its files."
         )
 
     destination.mkdir(parents=True, exist_ok=True)
@@ -324,7 +331,7 @@ def main():
     parser.add_argument(
         "--force",
         action="store_true",
-        help="replace existing main.js, mod.json, and README.md files for this mod",
+        help="replace existing files of this mod",
     )
     parser.add_argument(
         "--app-home",
